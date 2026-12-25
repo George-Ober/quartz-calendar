@@ -1,6 +1,11 @@
 {
-  "name": "quartz-plugin-calendar",
+  "name": "@George-Ober/quartz-calendar",
   "version": "1.0.0",
+  "author": "George Ober",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/George-Ober/quartz-calendar"
+  },
   "description": "Obsidian-style Calendar widget component plugin for Quartz — click any day to open its daily note.",
   "type": "module",
   "license": "MIT",
@@ -31,7 +36,7 @@
     }
   },
   "quartz": {
-    "name": "calendar",
+    "name": "quartz-calendar",
     "displayName": "Calendar",
     "description": "Obsidian-style monthly calendar widget that links each day to its corresponding Markdown note.",
     "category": "component",
