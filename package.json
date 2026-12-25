@@ -1,0 +1,120 @@
+{
+  "name": "quartz-plugin-calendar",
+  "version": "1.0.0",
+  "description": "Obsidian-style Calendar widget component plugin for Quartz — click any day to open its daily note.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "node ./build.mjs",
+    "check": "node ./build.mjs"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": false
+    }
+  },
+  "quartz": {
+    "name": "calendar",
+    "displayName": "Calendar",
+    "description": "Obsidian-style monthly calendar widget that links each day to its corresponding Markdown note.",
+    "category": "component",
+    "quartzVersion": ">=5.1.0",
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "folder": "",
+      "dailyNoteFormat": "YYYY-MM-DD",
+      "weekStart": "monday",
+      "showWeekNumbers": false,
+      "title": "Calendar",
+      "prefetch": false,
+      "popovers": false
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "Optional subfolder (relative to content/) containing daily notes. Empty matches anywhere."
+        },
+        "dailyNoteFormat": {
+          "type": "string",
+          "description": "Date format matching daily note filenames/paths (supports YYYY, YY, MM, M, DD, D and [literals])."
+        },
+        "weekStart": {
+          "description": "First day of the week: 'locale', weekday name ('sunday'..'saturday'), or 0..6.",
+          "enum": [
+            "locale",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "showWeekNumbers": {
+          "type": "boolean",
+          "description": "Show ISO week numbers in a leading column."
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional heading displayed above the calendar (set empty string to hide)."
+        },
+        "prefetch": {
+          "type": "boolean",
+          "description": "Allow Quartz to prefetch daily notes linked from the calendar grid."
+        },
+        "popovers": {
+          "type": "boolean",
+          "description": "Show Quartz hover popover previews for daily note links in the calendar grid."
+        }
+      },
+      "additionalProperties": false
+    },
+    "components": {
+      "Calendar": {
+        "displayName": "Calendar",
+        "description": "Interactive monthly calendar linking days to daily Markdown notes.",
+        "defaultPosition": "right",
+        "defaultPriority": 20
+      }
+    },
+    "capabilities": {
+      "requires": {
+        "files": [
+          {
+            "name": "static/contentIndex.json",
+            "from": "quartz:contentIndex",
+            "reason": "used to look up daily notes across all months in the browser"
+          }
+        ]
+      }
+    }
+  }
+}
