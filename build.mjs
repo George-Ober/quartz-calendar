@@ -74,15 +74,15 @@ await esbuild.build({
 })
 
 // Generate minimal, accurate declaration files for both package exports.
-const indexDts = `export { Calendar } from "./components"
-export type { CalendarOptions, WeekStartOption } from "./types"
-export declare function init(options?: Partial<import("./types").CalendarOptions>): void
+const indexDts = `export { Calendar } from "./components/index.js"
+export type { CalendarOptions, WeekStartOption } from "./types.js"
+export declare function init(options?: Partial<import("./types.js").CalendarOptions>): void
 `
 
 const componentsDts = `import type { QuartzComponentConstructor } from "@quartz-community/types"
-import type { CalendarOptions } from "../types"
+import type { CalendarOptions } from "../types.js"
 export declare const Calendar: QuartzComponentConstructor<Partial<CalendarOptions>>
-export type { CalendarOptions, WeekStartOption } from "../types"
+export type { CalendarOptions, WeekStartOption } from "../types.js"
 `
 
 const typesDts = `export type WeekStartOption =
